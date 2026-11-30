@@ -1,11 +1,13 @@
 services:
-  giapha:
+  landing-page:
     image: nginx:alpine
-    container_name: giapha-landing
-    restart: unless-stopped
-
-    ports:
-      - "8088:80"
-
+    container_name: giatoc-web
+    restart: always
     volumes:
-      - ./html:/usr/share/nginx/html:ro
+      - ./index.html:/usr/share/nginx/html/index.html:ro
+    networks:
+      - proxy
+
+networks:
+  proxy:
+    external: true
